@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Página de recursos</title>
+<style>
+body { margin: 0; background: #fff; color: #222; font: 16px/1.5 serif; }
+#bar { position: fixed; top: 0; left: 0; width: 700px; height: 30px; background: #ddd; }
+.box { position: absolute; top: 40px; width: 40px; height: 40px; }
+#red { left: 0; background: #c83232; } #green { left: 50px; background: #328c32; } #blue { left: 100px; background: #3264c8; }
+#gray { left: 150px; background: #808080; } #photo { left: 200px; } #framed { left: 250px; } #framed img { display: block; }
+#back { left: 300px; background-image: linear-gradient(#c83232, #c83232); }
+#pseudo { left: 350px; } #pseudo::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(#328c32, #328c32); }
+#half { left: 400px; background: #000; opacity: .5; }
+#spin { left: 450px; background: #999; animation: move 1s linear infinite alternate; }
+@keyframes move { to { transform: translateX(100px); } }
+main { padding: 100px 20px; width: 600px; }
+#plain { color: #36c; text-decoration: none; cursor: pointer; }
+.icon-font { font-family: monospace; }
+#deck { height: 900px; }
+#card { position: relative; width: 200px; height: 100px; }
+#card::before { content: ''; position: absolute; inset: 0; background: url("photo.png") center / cover no-repeat; }
+</style>
+</head>
+<body>
+<div id="bar">Menu fixo</div>
+<div class="box" id="red"></div><div class="box" id="green"></div><div class="box" id="blue"></div><div class="box" id="gray"></div>
+<img class="box" id="photo" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%23c83232'/%3E%3C/svg%3E">
+<picture class="box" id="framed"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%23c83232'/%3E%3C/svg%3E"></picture>
+<div class="box" id="back"></div><div class="box" id="pseudo"></div><div class="box" id="half"></div><div class="box" id="spin"></div>
+<main>
+<h1 id="title">Título da página</h1>
+<p id="text">Primeira frase do texto. Segunda frase, com um <a id="plain" href="#x">link sem sublinhado</a>.</p>
+<p id="other">Outro parágrafo para a leitura.</p>
+<button id="action" style="letter-spacing: 1px;">Ação do site</button>
+<i id="glyph" class="icon-font">home</i>
+<div id="card"></div>
+<div id="deck"></div>
+</main>
+</body>
+</html>

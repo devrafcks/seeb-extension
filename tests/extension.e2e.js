@@ -3,6 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { behavior, open } from './behavior.js';
+import { fakeVoice, features, readsAloud } from './features.js';
 
 const SITE = 'http://localhost:4182';
 const test = base.extend({
@@ -32,6 +33,26 @@ for (const [name, run] of Object.entries(behavior)) {
     await run(page);
   });
 }
+
+for (const [name, run] of Object.entries(features)) {
+  test(name, async ({ page }) => {
+    await page.goto(`${SITE}/recursos`);
+    await run(page);
+  });
+}
+
+test('lê em voz alta, troca de voz no meio e lê só a seleção', async ({ page, context }) => {
+  // O content script vive num mundo isolado; é lá que a voz precisa ser trocada.
+  const cdp = await context.newCDPSession(page);
+  let world;
+  cdp.on('Runtime.executionContextCreated', ({ context: created }) => created.origin.startsWith('chrome-extension://') && (world = created.id));
+  await cdp.send('Runtime.enable');
+  await page.goto(`${SITE}/recursos`);
+  await page.locator('.launcher').waitFor();
+  const inside = async (code) => (await cdp.send('Runtime.evaluate', { expression: code, contextId: world, returnByValue: true })).result.value;
+  await inside(`{ ${fakeVoice} }`);
+  await readsAloud(page, inside);
+});
 
 test('o ícone da barra abre e fecha o painel', async ({ page, context }) => {
   await page.goto(SITE);

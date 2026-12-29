@@ -136,4 +136,32 @@ export const behavior = {
     await page.evaluate(() => document.querySelector('#dialog').showModal());
     expect(await css(page, '#dialog', 'filter')).toBe('invert(1)');
   },
+
+  'funciona com uma janela modal aberta, e volta ao lugar quando ela fecha': async (page) => {
+    await page.locator('.launcher').waitFor();
+    await page.evaluate(() => document.querySelector('#dialog').showModal());
+    await page.locator('.launcher').click();
+    await button(page, 'Negrito').click();
+    expect(await css(page, '#text', 'fontWeight')).toBe('700');
+    await page.evaluate(() => document.querySelector('#dialog').close());
+    await button(page, 'Negrito').click();
+    expect(await css(page, '#text', 'fontWeight')).toBe('400');
+    expect(await page.evaluate(() => document.querySelector('seeb-widget').parentElement === document.body)).toBe(true);
+  },
+
+  'funciona quando o site congela a página e prende o foco': async (page) => {
+    await page.locator('.launcher').waitFor();
+    await page.evaluate(() => {
+      for (const element of document.body.children) if (element.localName !== 'main') { element.inert = true; element.setAttribute('aria-hidden', 'true'); }
+      const field = document.querySelector('#field');
+      document.addEventListener('focusin', (event) => field.contains(event.target) || field.focus());
+      window.outside = 0;
+      document.addEventListener('pointerdown', (event) => document.querySelector('main').contains(event.target) || window.outside++);
+    });
+    await open(page);
+    await expect(button(page, 'Fechar o painel')).toBeFocused();
+    await button(page, 'Negrito').click();
+    await expect(button(page, 'Negrito')).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.evaluate(() => window.outside)).toBe(0);
+  },
 };

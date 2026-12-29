@@ -1,6 +1,6 @@
 {
   "name": "seeb-extension",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Extensão SeeB para tornar a web mais clara, acessível e inclusiva, promovendo melhorias visuais e suporte à navegação acessível.",
   "type": "module",
   "private": true,
@@ -29,6 +29,6 @@
     "fflate": "^0.8.4"
   },
   "dependencies": {
-    "seeb-widget": "https://github.com/devrafcks/seeb-widget/archive/refs/tags/v2.0.1.tar.gz"
+    "seeb-widget": "https://github.com/devrafcks/seeb-widget/archive/refs/tags/v2.1.0.tar.gz"
   }
 }

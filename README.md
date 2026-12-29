@@ -1,5 +1,5 @@
 [![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)](https://github.com/devrafcks/seeb-extension)
-[![Versão](https://img.shields.io/badge/versão-2.0.0-blueviolet)](https://github.com/devrafcks/seeb-extension/releases)
+[![Versão](https://img.shields.io/badge/versão-2.1.0-blueviolet)](https://github.com/devrafcks/seeb-extension/releases)
 [![Licença MIT](https://img.shields.io/badge/licença-MIT-green)](LICENSE)
 
 # SeeB – Extensão de Acessibilidade para Navegadores

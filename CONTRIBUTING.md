@@ -52,8 +52,8 @@ Para começar a contribuir com código, siga estes passos para configurar seu am
 
 Suas alterações de código deverão ser feitas, preferencialmente, nas seguintes pastas:
 
-* `src/js/` – Contém a lógica principal e os scripts JavaScript da extensão.
-* `src/css/` – Contém os arquivos de estilo (CSS) da extensão.
+* `src/` – O que é próprio da extensão: preferências do navegador e ícone da barra.
+* [`seeb-widget`](https://github.com/devrafcks/seeb-widget) – O painel e todos os recursos ficam em `src/core` desse repositório, usado também pelo widget. Mudanças neles são feitas lá.
 * `manifest.json` – O arquivo de configuração central da extensão.
 
 ---
@@ -68,7 +68,14 @@ Após implementar suas alterações, é **crucial** gerar o build final e testar
     ```
     Este comando criará ou atualizará a pasta `dist/`, que contém os arquivos otimizados da extensão.
 
-2.  **Teste no Navegador (Chromium-based):**
+2.  **Rode os Testes:**
+    ```bash
+    npm test
+    npx playwright install chromium
+    npm run test:e2e
+    ```
+
+3.  **Teste no Navegador (Chromium-based):**
     * Abra seu navegador (ex: Chrome, Edge, Brave) e digite `chrome://extensions/` na barra de endereço.
     * Ative o **"Modo desenvolvedor"**.
     * Clique em **"Carregar sem compactação"** (ou "Load unpacked") e selecione a pasta `dist/` do seu projeto.
@@ -96,7 +103,7 @@ Para manter o histórico de commits claro e organizado, utilize o formato: `tipo
 * `doc: atualizar README com instruções de build`
 * `style: padronizar espaçamento de funções`
 * `refactor: otimizar lógica de inicialização`
-* `chore: atualizar versão do webpack`
+* `chore: atualizar versão do esbuild`
 
 ---
 

@@ -1,5 +1,5 @@
 [![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)](https://github.com/devrafcks/seeb-extension)
-[![Versão](https://img.shields.io/badge/versão-1.0.0-blueviolet)](https://github.com/devrafcks/seeb-extension/releases)
+[![Versão](https://img.shields.io/badge/versão-2.0.0-blueviolet)](https://github.com/devrafcks/seeb-extension/releases)
 [![Licença MIT](https://img.shields.io/badge/licença-MIT-green)](LICENSE)
 
 # SeeB – Extensão de Acessibilidade para Navegadores
@@ -44,10 +44,16 @@
 **SeeB** é uma extensão open source para navegadores que injeta um painel de acessibilidade dinâmico em qualquer site, promovendo a inclusão digital de forma prática e acessível.  
 
 A ferramenta oferece funcionalidades como:
-- **Ajuste de contraste**
+- **Contraste**, inversão de cores, modo escuro, brilho e saturação
 - **Filtros de daltonismo**
-- **Aumento de fontes**
-- **Modo de foco para TDAH**
+- **Texto maior**, espaçamento, negrito e fonte legível
+- **Foco para TDAH**: guia de leitura, linha de foco e pausa das animações
+- **Leitura em voz alta**
+- **Uso só com o teclado**: `Alt + A` abre o painel e a aba **Atalhos** lista o resto
+
+O painel também abre pelo ícone da extensão na barra do navegador. As preferências valem para todos os sites e todas as abas.
+
+A extensão não move nem envolve o conteúdo da página, não faz pedidos a nenhum servidor e só usa a permissão `storage`, para lembrar as preferências.
 
 É compatível com navegadores que aceitam extensões da Chrome Web Store, como **Google Chrome**, **Opera GX** e **Microsoft Edge**.
 
@@ -69,9 +75,24 @@ Desenvolver uma extensão de navegador que promova a acessibilidade digital, fac
 | HTML5 & CSS3 | Estruturação e estilização da interface |
 | JavaScript (ES6+) | Lógica e manipulação da página |
 | Manifest V3 | Arquitetura da extensão para navegadores |
+| [seeb-widget](https://github.com/devrafcks/seeb-widget) | Núcleo do painel, o mesmo do widget para sites |
+| esbuild e Playwright | Build e testes num navegador real |
 | Git & GitHub | Controle de versão e colaboração |
 | Vercel | Hospedagem da landing page |
 
+
+## Instalar pelo código
+
+Node 22 ou mais novo.
+
+```bash
+npm install
+npm run build
+```
+
+Em `chrome://extensions`, ative o **Modo do desenvolvedor**, clique em **Carregar sem compactação** e escolha a pasta `dist`.
+
+Outros comandos: `npm test` (unidade), `npx playwright install chromium && npm run test:e2e` (extensão carregada no navegador) e `npm run zip` (pacote para a loja).
 
 ## Como Contribuir
 
